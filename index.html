@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Albert Alain Valdivia García · Data Engineering &amp; Analytics</title>
-  <meta name="description" content="Portfolio of Albert Alain Valdivia García — automation engineer moving into data engineering and analytics. Python, SQL, pandas, testing and CI/CD.">
+  <meta name="description" content="Portfolio of Albert Alain Valdivia García — automation engineer moving into data engineering and analytics. Python, SQL, Airflow, PostgreSQL, testing and CI/CD.">
   <meta name="theme-color" content="#f6f7fb">
 
   <!-- Favicon: cuadrado con las iniciales "AV" -->
@@ -63,11 +63,11 @@
         <h1>Albert Alain <em>Valdivia García</em></h1>
         <p class="lead">
           Automation engineer with a software background, moving into data engineering and analytics.
-          I build tested, deployed Python projects that turn messy data into reliable numbers.
+          I build data projects end to end: API ingestion, PostgreSQL, Airflow orchestration, regression analysis and dashboards.
         </p>
         <ul class="highlights">
-          <li>3 end-to-end projects: web apps, automated reports and data pipelines</li>
-          <li>Automated testing &amp; CI/CD with pytest, Playwright and GitHub Actions</li>
+          <li>3 end-to-end projects: data pipelines, regression analysis and a web app</li>
+          <li>Automated testing &amp; CI/CD with pytest, ruff, Playwright and GitHub Actions</li>
           <li>7 verified Claude Academy badges from Anthropic, including Claude Code and MCP</li>
         </ul>
         <div class="cta">
@@ -85,7 +85,7 @@
         <dl class="facts">
           <div><dt>Degree</dt><dd>Automation Engineering</dd></div>
           <div><dt>Languages</dt><dd>Spanish (native) · Portuguese (fluent) · English (intermediate)</dd></div>
-          <div><dt>Focus</dt><dd>Python · SQL · pandas</dd></div>
+          <div><dt>Focus</dt><dd>Python · SQL · Airflow · PostgreSQL</dd></div>
           <div><dt>Location</dt><dd>Novo Hamburgo, Rio Grande do Sul, Brazil</dd></div>
         </dl>
       </aside>
@@ -99,14 +99,14 @@
           <p>I'm an automation engineer from Universidad Central “Marta Abreu” de Las Villas (Cuba), trained on the
              software side of the field. Today I'm moving into <strong>data engineering and analytics</strong>.</p>
           <p>My personal projects reflect how I like to work. I validate data before trusting it, cover code with
-             automated tests, ship through CI/CD, and question numbers that look wrong. One example: catching that
-             shipping fees were showing up as the “best-selling product” in a sales report.</p>
+             automated tests, ship through CI/CD, and question numbers that look wrong. One example: finding that an
+             electricity API silently truncated long requests, and re-downloading and checking the data month by month.</p>
         </div>
         <ul class="focus-grid">
-          <li><strong>Data analysis</strong><span>Cleaning and exploring data with pandas, NumPy and Jupyter.</span></li>
-          <li><strong>Data pipelines</strong><span>Validating, transforming and loading data with logged rejections.</span></li>
-          <li><strong>Reporting</strong><span>Automated HTML reports and charts with Plotly and Matplotlib.</span></li>
-          <li><strong>Databases</strong><span>SQL on PostgreSQL, MySQL, SQLite, DuckDB and BigQuery.</span></li>
+          <li><strong>Data pipelines</strong><span>REST API ingestion, incremental loads and data-quality checks.</span></li>
+          <li><strong>Orchestration</strong><span>Daily Apache Airflow runs triggered by GitHub Actions.</span></li>
+          <li><strong>Analysis &amp; modelling</strong><span>pandas, scikit-learn and statsmodels with time-based validation.</span></li>
+          <li><strong>Databases</strong><span>PostgreSQL (Neon), SQLite, SQL views and SQLAlchemy.</span></li>
           <li><strong>Testing &amp; CI/CD</strong><span>pytest, Playwright and GitHub Actions on every pull request.</span></li>
           <li><strong>AI-assisted dev</strong><span>Building faster and safer with Claude Code.</span></li>
         </ul>
@@ -118,6 +118,57 @@
     <section id="projects" class="section container">
       <h2 class="section-title"><span class="num">02</span> Projects</h2>
       <div class="projects-list">
+
+        <article class="project card">
+          <div class="project-head">
+            <p class="kicker mono">Data pipeline · Regression · Dec 2026</p>
+            <h3>Electricity Demand and Temperature in Rio Grande do Sul</h3>
+            <p class="summary">How much does temperature explain daily electricity demand in southern Brazil? Linear regression on open data, 2016–2026.</p>
+          </div>
+          <ul class="stats" aria-label="Key numbers">
+            <li><strong>189,938</strong><span>load records</span></li>
+            <li><strong>12</strong><span>models compared</span></li>
+            <li><strong>−33%</strong><span>error with temperature</span></li>
+            <li><strong>0.85</strong><span>R² on test</span></li>
+          </ul>
+          <ul class="bullets">
+            <li>Built a Python pipeline that downloads 189,938 half-hourly load records from the ONS API and daily weather for 4 cities (Open-Meteo), stores them in PostgreSQL (Neon) and builds the daily dataset with SQL views.</li>
+            <li>Found and handled API data problems: silent truncation of long requests (downloaded and checked month by month), daylight-saving days with 46 or 50 intervals, and metering spikes of up to 15,672 MW.</li>
+            <li>Compared 12 regression models with a strict time split (train 2016–2022, validation 2023, test 2025–2026 used only once). Temperature cut the error by 33% (RMSE 456 → 303 MW, R² 0.85).</li>
+            <li>Measured the impact of the May 2024 floods: load fell 14–16% for 2–3 weeks, with a low of −30%.</li>
+            <li>Published an interactive dashboard on Vercel. Analysis with pandas, scikit-learn and statsmodels, documented with its limitations.</li>
+          </ul>
+          <ul class="tags small"><li>Python</li><li>PostgreSQL</li><li>Neon</li><li>pandas</li><li>scikit-learn</li><li>statsmodels</li><li>Vercel</li></ul>
+          <div class="links">
+            <a class="link" href="https://rs-electricity-demand.vercel.app" target="_blank" rel="noopener">Live dashboard →</a>
+            <a class="link" href="https://github.com/tcpalbertvaldivia1993-lang/rs-electricity-demand" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
+
+        <article class="project card">
+          <div class="project-head">
+            <p class="kicker mono">Data engineering · Team project · Nov 2026</p>
+            <h3>Climate Analytics: 85 Years of Temperature in 140 Cities</h3>
+            <p class="summary">Collaborative project (2 developers): daily temperature from 1940 to 2025 for 140 cities worldwide, explored in a Dash web app on Render. My part: data pipelines, orchestration and CI.</p>
+          </div>
+          <ul class="stats" aria-label="Key numbers">
+            <li><strong>4.4M</strong><span>daily rows</span></li>
+            <li><strong>140</strong><span>cities</span></li>
+            <li><strong>33 s</strong><span>daily update</span></li>
+            <li><strong>+1.11 °C</strong><span>median warming</span></li>
+          </ul>
+          <ul class="bullets">
+            <li>Built the Open-Meteo (ERA5) API client, city selection and a resumable download of 4.4 million daily rows into SQLite, shared as a 25 MB Parquet file.</li>
+            <li>Loaded the data into PostgreSQL (Neon) and wrote an incremental update that adds the newest days. Batching up to 50 cities per request updates all 140 cities in 33 seconds.</li>
+            <li>Orchestrated the daily update with Apache Airflow and data-quality checks (fresh data, no missing days, consistent temperatures). GitHub Actions runs it daily and opens an issue automatically if it fails.</li>
+            <li>Wrote the analysis of annual statistics, anomalies vs 1961–1990 and temperature distributions, and set up CI with ruff and pytest on every pull request.</li>
+          </ul>
+          <ul class="tags small"><li>Python</li><li>Apache Airflow</li><li>PostgreSQL</li><li>SQLite</li><li>Parquet</li><li>ruff</li><li>pytest</li><li>GitHub Actions</li></ul>
+          <div class="links">
+            <a class="link" href="https://climate-analytics-2hme.onrender.com/" target="_blank" rel="noopener">Live demo →</a>
+            <a class="link" href="https://github.com/FelitoAguila/climate-analytics" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
 
         <article class="project card">
           <div class="project-head">
@@ -145,53 +196,6 @@
           </div>
         </article>
 
-        <article class="project card">
-          <div class="project-head">
-            <p class="kicker mono">Automation · Analytics · Oct 2026</p>
-            <h3>Automated Weekly Sales Report</h3>
-            <p class="summary">A Python tool that cleans sales files (CSV/Excel), builds an HTML report with charts and emails it every Monday, flagging sharp changes.</p>
-          </div>
-          <ul class="stats" aria-label="Key numbers">
-            <li><strong>540K</strong><span>real sales rows</span></li>
-            <li><strong>~25 s</strong><span>full run</span></li>
-            <li><strong>8 → 3</strong><span>false alerts</span></li>
-            <li><strong>40</strong><span>automated tests</span></li>
-          </ul>
-          <ul class="bullets">
-            <li>Tested on 540,000 real transactions (UCI Online Retail). Processes the full dataset in about 25 seconds and logs every dropped row with its reason.</li>
-            <li>Found and fixed errors that skewed the results. Shipping fees showed up as the best-selling product (£206,000), cancellations weren't subtracted, and an incomplete month looked like a 70% drop.</li>
-            <li>Cut false alerts from 8 to 3 over 11 weeks by comparing against a 4-week average instead of the previous week.</li>
-            <li>Runs 40 pytest tests on GitHub Actions and is scheduled with Windows Task Scheduler and WSL.</li>
-          </ul>
-          <ul class="tags small"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>SMTP</li><li>pytest</li><li>GitHub Actions</li></ul>
-          <div class="links">
-            <a class="link" href="https://github.com/tcpalbertvaldivia1993-lang/automatizacion-python" target="_blank" rel="noopener">Code →</a>
-          </div>
-        </article>
-
-        <article class="project card">
-          <div class="project-head">
-            <p class="kicker mono">Full-stack · Analytics · 2026</p>
-            <h3>Clinic App: Management &amp; Booking Marketplace</h3>
-            <p class="summary">A complete web app for a multi-branch clinic with 24/7 online booking, scheduling, patient records, point of sale, marketing, inventory, reports and payroll.</p>
-          </div>
-          <ul class="stats" aria-label="Key numbers">
-            <li><strong>68</strong><span>automated tests</span></li>
-            <li><strong>5</strong><span>analysis notebooks</span></li>
-            <li><strong>3</strong><span>integrations</span></li>
-          </ul>
-          <ul class="bullets">
-            <li>Integrates Stripe payments, SMTP email and Twilio SMS, with a mock mode for development.</li>
-            <li>Business logic is kept separate from the UI and reused across the app, 5 Jupyter analysis notebooks (pandas, Plotly) and 68 pytest tests.</li>
-            <li>Security practices include hashed passwords, lockout after failed logins, secrets kept out of the code, and a pilot mode designed with HIPAA in mind.</li>
-            <li>Adapted with real data from a clinic in Florida and ready to deploy on Render and Streamlit Cloud. Built with AI assistance (Claude Code).</li>
-          </ul>
-          <ul class="tags small"><li>Python</li><li>Streamlit</li><li>pandas</li><li>Plotly</li><li>Stripe</li><li>Twilio</li><li>pytest</li></ul>
-          <div class="links">
-            <a class="link" href="https://github.com/tcpalbertvaldivia1993-lang/app-clinic-betty" target="_blank" rel="noopener">Code →</a>
-          </div>
-        </article>
-
       </div>
     </section>
 
@@ -200,28 +204,28 @@
       <h2 class="section-title"><span class="num">03</span> Skills</h2>
       <div class="skills-grid">
         <div class="card">
-          <h3>Programming &amp; query</h3>
-          <ul class="tags"><li>Python</li><li>SQL</li><li>Bash</li></ul>
+          <h3>Languages &amp; web</h3>
+          <ul class="tags"><li>Python</li><li>SQL</li><li>Flask</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </div>
+        <div class="card">
+          <h3>Pipelines &amp; orchestration</h3>
+          <ul class="tags"><li>Apache Airflow</li><li>REST APIs (ONS, Open-Meteo)</li><li>Incremental loads</li><li>Data-quality checks</li><li>Parquet</li></ul>
+        </div>
+        <div class="card">
+          <h3>Databases</h3>
+          <ul class="tags"><li>PostgreSQL (Neon)</li><li>SQLite</li><li>SQL views</li><li>SQLAlchemy</li></ul>
         </div>
         <div class="card">
           <h3>Analysis &amp; visualization</h3>
-          <ul class="tags"><li>pandas</li><li>NumPy</li><li>Plotly</li><li>Matplotlib</li><li>Jupyter</li></ul>
-        </div>
-        <div class="card">
-          <h3>Databases &amp; warehouses</h3>
-          <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>DuckDB</li><li>BigQuery</li><li>MongoDB</li></ul>
-        </div>
-        <div class="card">
-          <h3>Web development</h3>
-          <ul class="tags"><li>Flask</li><li>Streamlit</li><li>Stripe API</li><li>Twilio API</li><li>SMTP</li></ul>
+          <ul class="tags"><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>statsmodels</li><li>Jupyter</li><li>Matplotlib</li><li>seaborn</li></ul>
         </div>
         <div class="card">
           <h3>Testing &amp; CI/CD</h3>
-          <ul class="tags"><li>pytest</li><li>Playwright</li><li>axe-core</li><li>GitHub Actions</li><li>Render</li><li>Streamlit Cloud</li></ul>
+          <ul class="tags"><li>pytest</li><li>Playwright</li><li>axe-core</li><li>ruff</li><li>GitHub Actions</li><li>Render</li><li>Vercel</li></ul>
         </div>
         <div class="card">
-          <h3>Version control &amp; AI</h3>
-          <ul class="tags"><li>Git</li><li>GitHub (branches &amp; PRs)</li><li>Claude Code</li></ul>
+          <h3>Tools &amp; AI</h3>
+          <ul class="tags"><li>Git</li><li>GitHub (branches &amp; PRs)</li><li>uv</li><li>WSL</li><li>Claude Code</li></ul>
         </div>
       </div>
     </section>
