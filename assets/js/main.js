@@ -15,7 +15,7 @@
   function aplicarTema(tema) {
     root.setAttribute('data-theme', tema);
     document.querySelector('meta[name="theme-color"]')
-      .setAttribute('content', tema === 'dark' ? '#0b1114' : '#f6f7fb');
+      .setAttribute('content', tema === 'dark' ? '#1e1f2e' : '#fdfdff');
   }
   aplicarTema(root.getAttribute('data-theme') || 'light');
   botonTema.addEventListener('click', function () {
